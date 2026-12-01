@@ -1,0 +1,50 @@
+# Knowledge graph data for the forklift: map, observations and mission logs.
+# It uses the same namespace as the ontology (forklift.owl), so both files can be loaded together.
+# All values are made up for the simulation.
+
+@prefix fk:   <http://example.org/forklift#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- zones and how they are connected (roads work in both directions, so both are listed)
+fk:Intersection_01 a fk:Intersection .
+fk:LoadingDock_01  a fk:LoadingDock .
+fk:Aisle_C         a fk:Aisle .
+
+fk:Aisle_A            fk:connectedTo fk:Intersection_01, fk:Aisle_C .
+fk:Aisle_B2           fk:connectedTo fk:Intersection_01, fk:Aisle_C .
+fk:Aisle_C            fk:connectedTo fk:Aisle_A, fk:Aisle_B2 .
+fk:ChargingStation_01 fk:connectedTo fk:Intersection_01 .
+fk:LoadingDock_01     fk:connectedTo fk:Intersection_01 .
+fk:Intersection_01    fk:connectedTo fk:Aisle_A, fk:Aisle_B2, fk:ChargingStation_01, fk:LoadingDock_01 .
+
+# ---- sensors that made the observations
+fk:CameraSensor_01 a fk:CameraSensor .
+fk:TiltSensor_01   a fk:TiltSensor .
+
+# ---- observations (what a sensor saw, where, when, and how sure it was)
+fk:Obs_01 a fk:Observation ; fk:observedItem fk:PersonInPath_01 ; fk:observedIn fk:Aisle_A ;
+          fk:observedBy fk:CameraSensor_01 ; fk:confidence 0.92 ;
+          fk:atTime "2026-11-12T09:15:00"^^xsd:dateTime .
+fk:Obs_02 a fk:Observation ; fk:observedItem fk:BlockedAisle_01 ; fk:observedIn fk:Aisle_C ;
+          fk:observedBy fk:LidarSensor_01 ; fk:confidence 0.85 ;
+          fk:atTime "2026-11-12T09:20:00"^^xsd:dateTime .
+fk:Obs_03 a fk:Observation ; fk:observedItem fk:PersonInPath_01 ; fk:observedIn fk:Aisle_A ;
+          fk:observedBy fk:LidarSensor_01 ; fk:confidence 0.55 ;
+          fk:atTime "2026-11-12T09:15:02"^^xsd:dateTime .
+fk:Obs_04 a fk:Observation ; fk:observedItem fk:WetFloor_01 ; fk:observedIn fk:Aisle_B2 ;
+          fk:observedBy fk:CameraSensor_01 ; fk:confidence 0.78 ;
+          fk:atTime "2026-11-12T10:05:00"^^xsd:dateTime .
+fk:Obs_05 a fk:Observation ; fk:observedItem fk:UnstableLoad_01 ; fk:observedIn fk:Aisle_A ;
+          fk:observedBy fk:TiltSensor_01 ; fk:confidence 0.65 ;
+          fk:atTime "2026-11-12T10:30:00"^^xsd:dateTime .
+
+# ---- mission logs
+fk:Mission_01 a fk:MissionLog ; fk:performedBy fk:Forklift_01 ; fk:missionOutcome "success" ;
+              fk:startedAt "2026-11-12T08:00:00"^^xsd:dateTime ; fk:endedAt "2026-11-12T08:12:00"^^xsd:dateTime .
+fk:Mission_02 a fk:MissionLog ; fk:performedBy fk:Forklift_01 ; fk:missionOutcome "failure" ;
+              fk:failureReason "battery ran out before reaching the charger" ;
+              fk:startedAt "2026-11-12T09:00:00"^^xsd:dateTime ; fk:endedAt "2026-11-12T09:25:00"^^xsd:dateTime .
+fk:Mission_03 a fk:MissionLog ; fk:performedBy fk:Forklift_02 ; fk:missionOutcome "failure" ;
+              fk:failureReason "shortcut aisle blocked and no other plan found" ;
+              fk:startedAt "2026-11-12T10:00:00"^^xsd:dateTime ; fk:endedAt "2026-11-12T10:08:00"^^xsd:dateTime .

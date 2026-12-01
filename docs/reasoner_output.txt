@@ -1,0 +1,45 @@
+HermiT reasoner output — ontology/forklift.owl
+Reasoner: HermiT 1.4.3 (bundled with owlready2), run from the command line via sync_reasoner()
+
+Re-run on 2026-12-01 (HermiT 1.4.3 via owlready2, Java 21): same result as below —
+ontology consistent, 0 unsatisfiable classes, 56 classes, 19 individuals.
+Note on Forklift_01 and ForkliftWithFault: the list below shows only the
+direct defined-class memberships, so ForkliftWithFault does not appear next
+to Forklift_01. Forklift_01 IS a ForkliftWithFault by inference: it is a
+ForkliftNeedingRecharge (AutonomousForklift with a LowBattery fault), and
+LowBattery is a subclass of Fault, so ForkliftNeedingRecharge is a subclass
+of ForkliftWithFault. HermiT confirmed this in the re-run by placing
+ForkliftNeedingRecharge under ForkliftWithFault. So Forklift_01's full
+inferred types are: ForkliftInAisle, ForkliftNeedingRecharge,
+HeavyLoadCarrier, and (by subclass) ForkliftWithFault.
+
+--- Original run (kept unchanged below) ---
+
+Unsatisfiable classes: 0
+Ontology consistent: YES
+
+Inferred class memberships (defined classes) per individual:
+  Battery_01: inferred -> LowChargeBattery  (all types: LowChargeBattery)
+  Forklift_01: inferred -> ForkliftInAisle, ForkliftNeedingRecharge, HeavyLoadCarrier  (all types: ForkliftInAisle, ForkliftNeedingRecharge, HeavyLoadCarrier)
+  Forklift_02: inferred -> ForkliftAtChargingStation  (all types: ForkliftAtChargingStation)
+
+All individuals and their types after reasoning:
+  Aisle_A: Aisle
+  Aisle_B2: Aisle
+  Aisle_C: Aisle
+  Battery_01: LowChargeBattery
+  BlockedAisle_01: BlockedAisle
+  ChargeTask_01: ChargeTask
+  ChargingStation_01: ChargingStation
+  Forklift_01: ForkliftInAisle, ForkliftNeedingRecharge, HeavyLoadCarrier
+  Forklift_02: ForkliftAtChargingStation
+  HeavyLoad_01: HeavyLoad
+  LidarSensor_01: LidarSensor
+  LowBattery_01: LowBattery
+  ManualForklift_01: ManualForklift
+  Pallet_01: Pallet
+  PersonInPath_01: PersonInPath
+  PickTask_01: PickTask
+  UnstableLoad_01: UnstableLoad
+  WetFloor_01: WetFloor
+  Worker_01: Worker

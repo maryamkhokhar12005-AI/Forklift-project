@@ -1,0 +1,78 @@
+RoboMind integration run log
+Command: python forklift_integration.py
+Date: 2026-12-01 11:51 UTC
+Python: Python 3.12.3
+SWI-Prolog: SWI-Prolog version 9.0.4 for x86_64-linux
+Seed: 42 (fixed, as in the code)
+------------------------------------------------------------
+
+[PASS] 1 Normal operation
+       votes={'bayes': 'continue', 'fuzzy': 'continue', 'prolog': 'continue'} -> continue (by bayes) speed=89.5%
+       plan(6): move > move > pick > move > move > place
+       why: Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue
+       why: Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75)
+       why: Prolog: no risk rule fired, so continue
+[PASS] 2 Low battery 15%
+       votes={'bayes': 'recharge', 'fuzzy': 'continue', 'prolog': 'recharge'} -> recharge (by bayes) speed=40.0%
+       plan(9): move > move > charge > move > move > pick > move > move > place
+       why: Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge
+       why: Prolog: R26 battery level under 20
+[PASS] 3 Person in path
+       votes={'bayes': 'slow_down', 'fuzzy': 'continue', 'prolog': 'stop'} -> stop (by prolog) speed=0.0%
+       plan(1): emergency-stop
+       why: Prolog: R20 person in path
+[PASS] 4 Person + safety barrier (exception)
+       votes={'bayes': 'slow_down', 'fuzzy': 'continue', 'prolog': 'slow_down'} -> slow_down (by bayes) speed=25.0%
+       plan(6): move > move > pick > move > move > place
+       why: Bayesian network: P(collision)=0.39, P(mission failure)=0.02 -> slow_down
+       why: Prolog: R20 person in path, but the exception 'safety barrier present' lowers stop to slow_down
+[PASS] 5 Blocked shortcut (aisle_c)
+       votes={'bayes': 'continue', 'fuzzy': 'continue', 'prolog': 'reroute'} -> reroute (by prolog) speed=40.0%
+       plan(6): move > move > pick > move > move > place
+       why: Prolog: R21 blocked aisle ahead
+[PASS] 6 Wet floor + heavy load
+       votes={'bayes': 'continue', 'fuzzy': 'slow_down', 'prolog': 'slow_down'} -> slow_down (by fuzzy) speed=25.0%
+       plan(6): move > move > pick > move > move > place
+       why: Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25)
+       why: Prolog: R23 wet floor + heavy load
+[PASS] 7 Lidar sensor faulty
+       votes={'bayes': 'continue', 'fuzzy': 'continue', 'prolog': 'stop'} -> stop (by prolog) speed=0.0%
+       plan(1): emergency-stop
+       why: Prolog: R27 sensor fault
+[PASS] 8 Unstable load (only Prolog knows)
+       votes={'bayes': 'continue', 'fuzzy': 'continue', 'prolog': 'slow_down'} -> slow_down (by prolog) speed=25.0%
+       plan(6): move > move > pick > move > move > place
+       why: Prolog: R22 unstable load
+[PASS] 9 Low battery + person (stop beats recharge)
+       votes={'bayes': 'slow_down', 'fuzzy': 'continue', 'prolog': 'stop'} -> stop (by prolog) speed=0.0%
+       plan(1): emergency-stop
+       why: Prolog: R20 person in path
+[PASS] 10 Low battery at charging station
+       votes={'bayes': 'recharge', 'fuzzy': 'continue', 'prolog': 'recharge'} -> recharge (by bayes) speed=40.0%
+       plan(7): charge > move > move > pick > move > move > place
+       why: Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge
+       why: Prolog: R26 battery level under 20
+[PASS] 11 Missing lidar distance
+       votes={'bayes': 'continue', 'fuzzy': 'slow_down', 'prolog': 'continue', 'safe-fallback': 'slow_down'} -> slow_down (by fuzzy) speed=20.0%
+       plan(6): move > move > pick > move > move > place
+       why: Missing evidence: lidar distance.
+       why: Fuzzy: no distance reading, so the safe crawl speed 20% is used
+       why: Safe fallback: missing lidar distance -> slow_down
+[PASS] 12 Lidar and camera both missing
+       votes={'bayes': 'continue', 'fuzzy': 'slow_down', 'prolog': 'continue', 'safe-fallback': 'stop'} -> stop (by safe-fallback) speed=0.0%
+       plan(1): emergency-stop
+       why: Missing evidence: lidar distance, camera person check.
+       why: Safe fallback: missing lidar distance and camera person check -> stop
+[PASS] 13 Conflict: camera sees person, lidar says clear
+       votes={'bayes': 'slow_down', 'fuzzy': 'continue', 'prolog': 'stop'} -> stop (by prolog) speed=0.0%
+       plan(1): emergency-stop
+       why: Conflict: camera sees a person, but lidar says nothing within 9.0 m. We trust the more dangerous reading (the person).
+       why: Prolog: R20 person in path
+[PASS] 14 Low battery and charger out of service
+       votes={'bayes': 'recharge', 'fuzzy': 'continue', 'prolog': 'recharge'} -> recharge (by bayes) speed=40.0%
+       plan(1): NO-PLAN
+       why: Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge
+       why: Prolog: R26 battery level under 20
+       why: Planner: no valid plan with the battery and charger we have, so ask a human for help.
+
+14/14 passed

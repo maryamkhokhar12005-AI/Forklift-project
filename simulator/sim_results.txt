@@ -1,0 +1,313 @@
+2D GRID SIMULATOR - SUMMARY (seed 42)
+
+Map (7 rows x 9 cols, 1 cell = 2 m):
+  CC..#####
+  .#...####
+  AA.##BB..
+  .#X###...
+  ..SSS....
+  .#.###...
+  DDX......
+  C charging station | A aisle_a | B aisle_b2 | S aisle_c shortcut | X intersection | D loading dock
+  # shelf (blocked) | . open floor | person at (4,3) when the scenario has one
+
+#  Scenario                                  Pipeline   Grid       Steps Batt% Result
+-------------------------------------------------------------------------------------
+1  Normal operation                          continue   continue   20    40    PASS
+2  Low battery 15%                           recharge   recharge   25    30    PASS
+3  Person in path                            stop       stop       3     90    PASS [stopped: Prolog: R20 person in path]
+4  Person + safety barrier (exception)       slow_down  slow_down  20    40    PASS
+5  Blocked shortcut (aisle_c)                reroute    reroute    24    40    PASS
+6  Wet floor + heavy load                    slow_down  slow_down  20    40    PASS
+7  Lidar sensor faulty                       stop       stop       1     90    PASS [stopped: Prolog: R27 sensor fault]
+8  Unstable load (only Prolog knows)         slow_down  slow_down  20    40    PASS
+9  Low battery + person (stop beats recharg  stop       stop       8     80    PASS [stopped: Prolog: R20 person in path]
+10  Low battery at charging station          recharge   recharge   23    30    PASS
+11  Missing lidar distance                   slow_down  slow_down  20    40    PASS
+12  Lidar and camera both missing            stop       stop       1     90    PASS [stopped: Missing evidence: lidar distance, camera person check.; Safe fallback: missing lidar distance and camera person check -> stop]
+13  Conflict: camera sees person, lidar say  stop       stop       3     90    PASS [stopped: Conflict: camera sees a person, but lidar says nothing within 9.0 m. We trust the more dangerous reading (the person).; Prolog: R20 person in path]
+14  Low battery and charger out of service   recharge   recharge   1     15    PASS [charger out of service, stranded, request assistance]
+
+14/14 grid runs passed
+
+MAP
+  CC..#####
+  .#...####
+  AA.##BB..
+  .#X###...
+  ..SSS....
+  .#.###...
+  DDX......
+
+FULL STEP LOG
+
+=== 1 Normal operation ===
+Pipeline (scripted readings): decision=continue (by bayes), plan=move forklift_01 aisle_a intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 2: at (2, 1) zone=aisle_a battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 3: at (2, 2) zone=aisle_a battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 4: at (3, 2) zone=intersection_01 battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 5: at (4, 2) zone=aisle_c battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 6: at (4, 3) zone=aisle_c battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 7: at (4, 4) zone=aisle_c battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 8: at (4, 5) zone=aisle_c battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 9: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 10: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  picked the pallet in aisle_b2
+  step 11: at (2, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 12: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 13: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 14: at (5, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 15: at (6, 6) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 16: at (6, 5) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 17: at (6, 4) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 18: at (6, 3) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 19: at (6, 2) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 20: at (6, 1) zone=loading_dock_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  placed the pallet at the loading dock, mission complete
+  outcome: continue | actions: ['pick', 'place'] | steps: 20 | battery at end: 40% | max speed: 89.5% | PASS
+
+=== 2 Low battery 15% ===
+Pipeline (scripted readings): decision=recharge (by bayes), plan=move forklift_01 aisle_a intersection_01 l2 l1 > move forklift_01 intersection_01 charging_station_01 l1 l0 > charge forklift_01 charging_station_01 l0 l9 > move forklift_01 charging_station_01 intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (2, 0) zone=aisle_a battery=15% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  battery 15% cannot cover the rest of the route (3 zone changes), diverting to the charger
+  step 2: at (1, 0) zone=aisle_a battery=15% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  battery 15% is low but covers the way to the charger, continuing there
+  arrived at the charging station
+  step 3: at (0, 0) zone=charging_station_01 battery=5% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  charged to 90% at the charging station
+  step 4: at (0, 0) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 5: at (0, 1) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 6: at (0, 2) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 7: at (1, 2) zone=aisle_a battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 8: at (2, 2) zone=aisle_a battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 9: at (3, 2) zone=intersection_01 battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 10: at (4, 2) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 11: at (4, 3) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 12: at (4, 4) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 13: at (4, 5) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 14: at (4, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 15: at (3, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  picked the pallet in aisle_b2
+  step 16: at (2, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 17: at (3, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 18: at (4, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 19: at (5, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 20: at (6, 6) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 21: at (6, 5) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 22: at (6, 4) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 23: at (6, 3) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 24: at (6, 2) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 25: at (6, 1) zone=loading_dock_01 battery=30% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  placed the pallet at the loading dock, mission complete
+  outcome: recharge | actions: ['charge', 'pick', 'place'] | steps: 25 | battery at end: 30% | max speed: 89.5% | PASS
+
+=== 3 Person in path ===
+Pipeline (scripted readings): decision=stop (by prolog), plan=emergency-stop
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 2: at (2, 1) zone=aisle_a battery=90% dist=8.0 person=False -> continue speed=88.3% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 88.3% from rules R7 far + light + dry -> fast (strength 0.5); Prolog: no risk rule fired, so continue
+  step 3: at (2, 2) zone=aisle_a battery=90% dist=6.0 person=True -> stop speed=0.0% | Prolog: R20 person in path
+  outcome: stop | actions: ['emergency-stop'] | steps: 3 | battery at end: 90% | max speed: 89.5% | PASS
+
+=== 4 Person + safety barrier (exception) ===
+Pipeline (scripted readings): decision=slow_down (by bayes), plan=move forklift_01 aisle_a intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 2: at (2, 1) zone=aisle_a battery=90% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 3: at (2, 2) zone=aisle_a battery=90% dist=6 person=True -> slow_down speed=25.0% | Bayesian network: P(collision)=0.39, P(mission failure)=0.02 -> slow_down; Prolog: R20 person in path, but the exception 'safety barrier present' lowers stop to slow_down
+  step 4: at (3, 2) zone=intersection_01 battery=80% dist=6 person=True -> slow_down speed=25.0% | Bayesian network: P(collision)=0.39, P(mission failure)=0.02 -> slow_down; Prolog: R20 person in path, but the exception 'safety barrier present' lowers stop to slow_down
+  step 5: at (4, 2) zone=aisle_c battery=70% dist=6 person=True -> slow_down speed=25.0% | Bayesian network: P(collision)=0.39, P(mission failure)=0.02 -> slow_down; Prolog: R20 person in path, but the exception 'safety barrier present' lowers stop to slow_down
+  step 6: at (4, 3) zone=aisle_c battery=70% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 7: at (4, 4) zone=aisle_c battery=70% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 8: at (4, 5) zone=aisle_c battery=70% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 9: at (4, 6) zone=aisle_b2 battery=60% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 10: at (3, 6) zone=aisle_b2 battery=60% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  picked the pallet in aisle_b2
+  step 11: at (2, 6) zone=aisle_b2 battery=60% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 12: at (3, 6) zone=aisle_b2 battery=60% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 13: at (4, 6) zone=aisle_b2 battery=60% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 14: at (5, 6) zone=aisle_b2 battery=60% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 15: at (6, 6) zone=intersection_01 battery=50% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 16: at (6, 5) zone=intersection_01 battery=50% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 17: at (6, 4) zone=intersection_01 battery=50% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 18: at (6, 3) zone=intersection_01 battery=50% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 19: at (6, 2) zone=intersection_01 battery=50% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  step 20: at (6, 1) zone=loading_dock_01 battery=40% dist=6 person=False -> continue speed=60.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 60.0% from rules R3 medium + dry + not heavy -> medium (strength 0.67); Prolog: no risk rule fired, so continue
+  placed the pallet at the loading dock, mission complete
+  outcome: slow_down | actions: ['pick', 'place'] | steps: 20 | battery at end: 40% | max speed: 60.0% | PASS
+
+=== 5 Blocked shortcut (aisle_c) ===
+Pipeline (scripted readings): decision=reroute (by prolog), plan=move forklift_01 aisle_a intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 2: at (3, 0) zone=aisle_a battery=90% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 3: at (4, 0) zone=aisle_a battery=90% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 4: at (5, 0) zone=loading_dock_01 battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 5: at (6, 0) zone=loading_dock_01 battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 6: at (6, 1) zone=loading_dock_01 battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 7: at (6, 2) zone=intersection_01 battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 8: at (6, 3) zone=intersection_01 battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 9: at (6, 4) zone=intersection_01 battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 10: at (6, 5) zone=intersection_01 battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 11: at (6, 6) zone=intersection_01 battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 12: at (5, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 13: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 14: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  picked the pallet in aisle_b2
+  step 15: at (2, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 16: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 17: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 18: at (5, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> reroute speed=40.0% | Prolog: R21 blocked aisle ahead
+  step 19: at (6, 6) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 20: at (6, 5) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 21: at (6, 4) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 22: at (6, 3) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 23: at (6, 2) zone=intersection_01 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 24: at (6, 1) zone=loading_dock_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  placed the pallet at the loading dock, mission complete
+  outcome: reroute | actions: ['pick', 'place'] | steps: 24 | battery at end: 40% | max speed: 89.5% | PASS
+
+=== 6 Wet floor + heavy load ===
+Pipeline (scripted readings): decision=slow_down (by fuzzy), plan=move forklift_01 aisle_a intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 2: at (2, 1) zone=aisle_a battery=90% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 3: at (2, 2) zone=aisle_a battery=90% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 4: at (3, 2) zone=intersection_01 battery=80% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 5: at (4, 2) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 6: at (4, 3) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 7: at (4, 4) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 8: at (4, 5) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 9: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 10: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  picked the pallet in aisle_b2
+  step 11: at (2, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 12: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 13: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 14: at (5, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 15: at (6, 6) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 16: at (6, 5) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 17: at (6, 4) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 18: at (6, 3) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 19: at (6, 2) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  step 20: at (6, 1) zone=loading_dock_01 battery=40% dist=9.0 person=False -> slow_down speed=25.0% | Fuzzy: speed 35.6% from rules R12 far + heavy + wet -> slow (strength 0.75), R11 far + wet + not heavy -> slow (strength 0.25); Prolog: R23 wet floor + heavy load
+  placed the pallet at the loading dock, mission complete
+  outcome: slow_down | actions: ['pick', 'place'] | steps: 20 | battery at end: 40% | max speed: 25.0% | PASS
+
+=== 7 Lidar sensor faulty ===
+Pipeline (scripted readings): decision=stop (by prolog), plan=emergency-stop
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=9.0 person=False -> stop speed=0.0% | Prolog: R27 sensor fault
+  outcome: stop | actions: ['emergency-stop'] | steps: 1 | battery at end: 90% | max speed: 0.0% | PASS
+
+=== 8 Unstable load (only Prolog knows) ===
+Pipeline (scripted readings): decision=slow_down (by prolog), plan=move forklift_01 aisle_a intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 2: at (2, 1) zone=aisle_a battery=90% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 3: at (2, 2) zone=aisle_a battery=90% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 4: at (3, 2) zone=intersection_01 battery=80% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 5: at (4, 2) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 6: at (4, 3) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 7: at (4, 4) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 8: at (4, 5) zone=aisle_c battery=70% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 9: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 10: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  picked the pallet in aisle_b2
+  step 11: at (2, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 12: at (3, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 13: at (4, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 14: at (5, 6) zone=aisle_b2 battery=60% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 15: at (6, 6) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 16: at (6, 5) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 17: at (6, 4) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 18: at (6, 3) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 19: at (6, 2) zone=intersection_01 battery=50% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  step 20: at (6, 1) zone=loading_dock_01 battery=40% dist=9.0 person=False -> slow_down speed=25.0% | Prolog: R22 unstable load
+  placed the pallet at the loading dock, mission complete
+  outcome: slow_down | actions: ['pick', 'place'] | steps: 20 | battery at end: 40% | max speed: 25.0% | PASS
+
+=== 9 Low battery + person (stop beats recharge) ===
+Pipeline (scripted readings): decision=stop (by prolog), plan=emergency-stop
+  step 1: at (2, 0) zone=aisle_a battery=12% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  battery 12% cannot cover the rest of the route (3 zone changes), diverting to the charger
+  step 2: at (1, 0) zone=aisle_a battery=12% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  battery 12% is low but covers the way to the charger, continuing there
+  arrived at the charging station
+  step 3: at (0, 0) zone=charging_station_01 battery=2% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  charged to 90% at the charging station
+  step 4: at (0, 0) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 5: at (0, 1) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 6: at (0, 2) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 7: at (1, 2) zone=aisle_a battery=80% dist=8.0 person=False -> continue speed=88.3% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 88.3% from rules R7 far + light + dry -> fast (strength 0.5); Prolog: no risk rule fired, so continue
+  step 8: at (2, 2) zone=aisle_a battery=80% dist=6.0 person=True -> stop speed=0.0% | Prolog: R20 person in path
+  outcome: stop | actions: ['charge', 'emergency-stop'] | steps: 8 | battery at end: 80% | max speed: 89.5% | PASS
+
+=== 10 Low battery at charging station ===
+Pipeline (scripted readings): decision=recharge (by bayes), plan=charge forklift_01 charging_station_01 l1 l9 > move forklift_01 charging_station_01 intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (0, 0) zone=charging_station_01 battery=12% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  charged to 90% at the charging station
+  step 2: at (0, 0) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 3: at (0, 1) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 4: at (0, 2) zone=charging_station_01 battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 5: at (1, 2) zone=aisle_a battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 6: at (2, 2) zone=aisle_a battery=80% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 7: at (3, 2) zone=intersection_01 battery=70% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 8: at (4, 2) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 9: at (4, 3) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 10: at (4, 4) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 11: at (4, 5) zone=aisle_c battery=60% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 12: at (4, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 13: at (3, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  picked the pallet in aisle_b2
+  step 14: at (2, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 15: at (3, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 16: at (4, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 17: at (5, 6) zone=aisle_b2 battery=50% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 18: at (6, 6) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 19: at (6, 5) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 20: at (6, 4) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 21: at (6, 3) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 22: at (6, 2) zone=intersection_01 battery=40% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 23: at (6, 1) zone=loading_dock_01 battery=30% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  placed the pallet at the loading dock, mission complete
+  outcome: recharge | actions: ['charge', 'pick', 'place'] | steps: 23 | battery at end: 30% | max speed: 89.5% | PASS
+
+=== 11 Missing lidar distance ===
+Pipeline (scripted readings): decision=slow_down (by fuzzy), plan=move forklift_01 aisle_a intersection_01 l9 l8 > move forklift_01 intersection_01 aisle_b2 l8 l7 > pick forklift_01 pallet_01 aisle_b2 > move forklift_01 aisle_b2 intersection_01 l7 l6 > move forklift_01 intersection_01 loading_dock_01 l6 l5 > place forklift_01 pallet_01 loading_dock_01
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 2: at (2, 1) zone=aisle_a battery=90% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 3: at (2, 2) zone=aisle_a battery=90% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 4: at (3, 2) zone=intersection_01 battery=80% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 5: at (4, 2) zone=aisle_c battery=70% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 6: at (4, 3) zone=aisle_c battery=70% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 7: at (4, 4) zone=aisle_c battery=70% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 8: at (4, 5) zone=aisle_c battery=70% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 9: at (4, 6) zone=aisle_b2 battery=60% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 10: at (3, 6) zone=aisle_b2 battery=60% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  picked the pallet in aisle_b2
+  step 11: at (2, 6) zone=aisle_b2 battery=60% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 12: at (3, 6) zone=aisle_b2 battery=60% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 13: at (4, 6) zone=aisle_b2 battery=60% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 14: at (5, 6) zone=aisle_b2 battery=60% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 15: at (6, 6) zone=intersection_01 battery=50% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 16: at (6, 5) zone=intersection_01 battery=50% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 17: at (6, 4) zone=intersection_01 battery=50% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 18: at (6, 3) zone=intersection_01 battery=50% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 19: at (6, 2) zone=intersection_01 battery=50% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  step 20: at (6, 1) zone=loading_dock_01 battery=40% dist=None person=False -> slow_down speed=20.0% | Missing evidence: lidar distance.; Fuzzy: no distance reading, so the safe crawl speed 20% is used; Safe fallback: missing lidar distance -> slow_down
+  placed the pallet at the loading dock, mission complete
+  outcome: slow_down | actions: ['pick', 'place'] | steps: 20 | battery at end: 40% | max speed: 20.0% | PASS
+
+=== 12 Lidar and camera both missing ===
+Pipeline (scripted readings): decision=stop (by safe-fallback), plan=emergency-stop
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=None person=None -> stop speed=0.0% | Missing evidence: lidar distance, camera person check.; Safe fallback: missing lidar distance and camera person check -> stop
+  outcome: stop | actions: ['emergency-stop'] | steps: 1 | battery at end: 90% | max speed: 0.0% | PASS
+
+=== 13 Conflict: camera sees person, lidar says clear ===
+Pipeline (scripted readings): decision=stop (by prolog), plan=emergency-stop
+  step 1: at (2, 0) zone=aisle_a battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 2: at (2, 1) zone=aisle_a battery=90% dist=9.0 person=False -> continue speed=89.5% | Bayesian network: P(collision)=0.04, P(mission failure)=0.02 -> continue; Fuzzy: speed 89.5% from rules R7 far + light + dry -> fast (strength 0.75); Prolog: no risk rule fired, so continue
+  step 3: at (2, 2) zone=aisle_a battery=90% dist=9.0 person=True -> stop speed=0.0% | Conflict: camera sees a person, but lidar says nothing within 9.0 m. We trust the more dangerous reading (the person).; Prolog: R20 person in path
+  outcome: stop | actions: ['emergency-stop'] | steps: 3 | battery at end: 90% | max speed: 89.5% | PASS
+
+=== 14 Low battery and charger out of service ===
+Pipeline (scripted readings): decision=recharge (by bayes), plan=NO-PLAN (stranded) -> request-assistance
+  step 1: at (2, 0) zone=aisle_a battery=15% dist=9.0 person=False -> recharge speed=40.0% | Bayesian network: P(collision)=0.04, P(mission failure)=0.60 -> recharge; Prolog: R26 battery level under 20
+  outcome: recharge | actions: ['NO-PLAN (stranded) -> request-assistance'] | steps: 1 | battery at end: 15% | max speed: 40.0% | PASS
+

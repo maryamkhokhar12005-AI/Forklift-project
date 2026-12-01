@@ -1,0 +1,11 @@
+# Pinned versions - these are the versions the project was tested with.
+# Install with: pip install -r requirements.txt
+# You also need SWI-Prolog installed separately (the `swipl` command must work).
+numpy==2.5.5
+pandas==3.1.1
+networkx==3.7
+matplotlib==3.11.2
+rdflib==7.6.0
+pgmpy==1.1.2
+scikit-fuzzy==0.5.0
+pyperplan==2.1
